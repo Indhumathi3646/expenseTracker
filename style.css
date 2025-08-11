@@ -1,0 +1,169 @@
+/* Reset some default styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  color: #fff;
+  min-height: 100vh;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Input section styling */
+.input-section {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 3rem;
+  transition: transform 0.3s;
+}
+
+.input-section:hover {
+  transform: scale(1.02);
+}
+
+.input-section label {
+  font-weight: bold;
+  color: #fff;
+}
+
+.input-section select,
+.input-section input {
+  padding: 0.5rem;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+#add-btn {
+  background-color: #ff6b6b;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#add-btn:hover {
+  background-color: #ff3b3b;
+  transform: scale(1.05) rotate(1deg);
+}
+
+/* Expenses list section */
+.expenses-list {
+  width: 100%;
+  max-width: 800px;
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+  overflow-x: auto;
+  transition: transform 0.4s;
+}
+
+.expenses-list:hover {
+  transform: perspective(600px) rotateX(2deg);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  color: white;
+}
+
+th,
+td {
+  padding: 1rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+th {
+  font-size: 1.1rem;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: scale(1.01);
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+/* Delete button style (assumes you'll add this in JS) */
+.delete-btn {
+  background-color: #ff4757;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.delete-btn:hover {
+  background-color: #e84118;
+}
+
+/* Total row style */
+tfoot td {
+  font-weight: bold;
+  font-size: 1.2rem;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .input-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    text-align: center;
+  }
+
+  .expenses-list {
+    padding: 1rem;
+  }
+
+  th,
+  td {
+    padding: 0.8rem;
+  }
+}
+
+/* Simple fade-in animation */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
